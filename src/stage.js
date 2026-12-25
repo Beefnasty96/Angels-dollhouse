@@ -68,7 +68,7 @@ export function ease(dt) {
   if (view2.inset > 0.01) camera.setViewOffset(window.innerWidth, window.innerHeight, 0, (window.innerHeight * view2.inset) / 2, window.innerWidth, window.innerHeight);
   else camera.clearViewOffset();
   camera.updateMatrixWorld();
-  applyView(cam.yaw);
+  applyView(cam.yaw, cam.dist < 17 && cam.z < 3.2);
 }
 
 /* ---------- Day, night and lamps ---------- */
@@ -123,7 +123,7 @@ export function weather(dt, t) {
 // Trades sharpness for smoothness if the device cannot keep up.
 let slow = 0, frames = 0, sum = 0;
 export function pace(dt) {
-  sum += dt; if (++frames < 90) return;
+  sum += dt; if (++frames < 90 && sum < 3) return;
   const avg = sum / frames; frames = sum = 0;
-  if (avg > 0.024 && avg < 0.2 && quality > 0.5) { if (++slow > 1) { quality *= 0.85; slow = 0; if (quality < 0.7) sun.shadow.radius = 1; resize(); } } else slow = 0;
+  if (avg > 0.024 && quality > 0.4) { if (++slow > 1) { quality *= avg > 0.06 ? 0.65 : 0.85; slow = 0; if (quality < 0.7) sun.shadow.radius = 1; resize(); } } else slow = 0;
 }

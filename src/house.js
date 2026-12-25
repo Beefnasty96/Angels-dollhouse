@@ -225,11 +225,14 @@ export function rebuildItems() {
 
 /* ---------- What is visible ---------- */
 export const view = { floor: MAXL, roof: true, ghosts: false };
-export function applyView(yaw) {
+export function applyView(yaw, indoors) {
   floors.forEach((f, l) => { f.visible = l <= view.floor; });
   roof.visible = view.roof && view.floor >= MAXL - 1;
   ghosts.visible = view.ghosts;
-  for (const g of itemMeshes.values()) g.visible = g.userData.item.l <= view.floor;
+  for (const g of itemMeshes.values()) {
+    const it = g.userData.item; // garden things step aside when looking closely into a room
+    g.visible = it.l <= view.floor && !(indoors && it.l === 0 && it.z > D);
+  }
   // Fold away the outside wall that the camera is looking through.
   for (const o of outerSides) o.mesh.visible = !(yaw * o.s > 0.3);
 }
