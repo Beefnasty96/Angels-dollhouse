@@ -125,5 +125,5 @@ let slow = 0, frames = 0, sum = 0;
 export function pace(dt) {
   sum += dt; if (++frames < 90 && sum < 3) return;
   const avg = sum / frames; frames = sum = 0;
-  if (avg > 0.024 && quality > 0.4) { if (++slow > 1) { quality *= avg > 0.06 ? 0.65 : 0.85; slow = 0; if (quality < 0.7) sun.shadow.radius = 1; resize(); } } else slow = 0;
+  if (avg > 0.024 && quality > 0.5) { if (++slow > 1) { quality = Math.max(0.5, quality * (avg > 0.06 ? 0.65 : 0.85)); slow = 0; if (quality < 0.7) sun.shadow.radius = 1; resize(); } } else slow = 0;
 }
