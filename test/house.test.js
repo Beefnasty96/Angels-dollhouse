@@ -50,6 +50,11 @@ test('furniture cannot overlap, but finds a free spot nearby', () => {
   const r = rectOf(b); assert.ok(r.x0 >= 10 && r.x1 <= 15);
 });
 
+test('rugs go under furniture, but a yoga mat needs clear space', () => {
+  emptyHouse(); S.house.items.push(item('table', 0, 12, 3));
+  assert.equal(fits(item('rug', 0, 12, 3)), true); assert.equal(fits(item('yogamat', 0, 12, 3)), false);
+});
+
 test('small things rest on tables', () => {
   emptyHouse(); S.house.items.push(item('table', 0, 12, 3));
   const v = item('vase', 0, 12, 3); findSpot(v);
