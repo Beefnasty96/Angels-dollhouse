@@ -118,7 +118,7 @@ ui.takePhoto = () => {
 };
 
 /* ---------- Loop ---------- */
-let prev = performance.now(), t = 0, whoT = 0, saveT = 0;
+let prev = performance.now(), t = 0, whoT = 0, savedAt = 0;
 export function frame(dt) {
   t += dt;
   pumpThumbs(); if (ui.maker) return renderBooth(dt);
@@ -126,7 +126,8 @@ export function frame(dt) {
   for (const a of dolls.values()) if (a.then && a.state !== 'walk') { const f = a.then; a.then = null; if (a.state === 'idle') f(); }
   ease(dt); light(t); weather(dt, t); renderer.render(scene, camera);
   whoT += dt; if (whoT > 0.3) { whoT = 0; tick(); if (ui.mode === 'play') paintWho(); }
-  saveT += dt; if (saveT > 12 || (ui.dirty && saveT > 1.5)) { saveT = 0; ui.dirty = false; saveSlot(); }
+  const now = performance.now(); // real time, so a slow device saves just as often
+  if (now - savedAt > 12000 || (ui.dirty && now - savedAt > 1500)) { savedAt = now; ui.dirty = false; saveSlot(); }
 }
 function loop(now) {
   const gap = Math.max(0, (now - prev) / 1000), dt = Math.min(0.1, gap); // the first frame can be stamped before start-up ended

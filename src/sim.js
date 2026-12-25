@@ -100,7 +100,7 @@ export class DollActor extends Actor {
   }
   release() { if (this.key) taken.delete(this.key); this.key = null; }
   stop() {
-    this.release(); this.m.setProp(null);
+    this.release(); this.m.setProp(null); this.m.tuck(null);
     if (this.screen) { this.screen.removeFromParent(); this.screen.geometry.dispose(); this.screen = null; }
     const j = this.job;
     if (j?.partner) { const p = j.partner; j.partner = null; if (p.job?.with === this) p.stop(); }
@@ -163,7 +163,7 @@ export class DollActor extends Actor {
       if (host !== it && !A.prop) this.face = Math.atan2(it.x - this.d.x, it.z - this.d.z); // turn to the TV
       const seated = !j.spot.on && A.pose !== 'lie';
       if (seated) { this.opts.seat = j.spot.y; if (this.pose === 'stand') this.pose = 'sit'; }
-      else { this.lift = j.spot.y; this.m.group.position.y += j.spot.y; }
+      else { this.lift = j.spot.y; this.m.group.position.y += j.spot.y; if (A.pose === 'lie') this.m.tuck(host.c[1] || host.c[0]); }
       if (ITEMS[it.t].swing) this.onSwing = true;
     } else {
       const g = this.m.group.position; this.face = Math.atan2(it.x - g.x, it.z - g.z);

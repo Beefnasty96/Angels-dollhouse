@@ -122,6 +122,14 @@ export class Doll {
     this.hand.add(k.build());
   }
 
+  // A blanket for beds and naps.
+  tuck(color) {
+    if (this.cover) { disposeTree(this.cover); this.cover.removeFromParent(); this.cover = null; }
+    if (!color) return;
+    this.cover = new Kit().box(0.68, 0.36, 1.05, 0, -0.03, 0.36, color, { r: 0.15 }).box(0.7, 0.35, 0.16, 0, -0.01, -0.14, '#fffdf9', { r: 0.07 }).build();
+    this.cover.scale.setScalar(this.scale); this.cover.traverse((o) => { o.raycast = () => {}; }); this.group.add(this.cover);
+  }
+
   say(emoji, secs = 2.4) {
     this.bubble.material.map = bubbleTexture(emoji); this.bubble.material.needsUpdate = true;
     this.bubble.visible = true; this.bubbleT = secs;
