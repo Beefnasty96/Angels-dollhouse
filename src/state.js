@@ -126,13 +126,14 @@ export function fits(it, ignore = []) {
   }
   const r = rectOf(it);
   if (kind !== 'ceil' && stairRects(it.l).some((s) => hits(r, s))) return false;
-  if (kind === 'rug') return true;
+  const flat = (d) => d.kind === 'rug' && d.on === undefined; // yoga mats and picnics need clear space above
+  if (flat(def)) return true;
   if (kind === 'top' && it.y > 0) {
     return !others.some((o) => ITEMS[o.t].kind === 'top' && Math.abs(o.y - it.y) < 0.03 && hits(r, rectOf(o), 0.08));
   }
   return !others.some((o) => {
     const k = ITEMS[o.t].kind;
-    if (k === 'rug' || k === 'wall') return false;
+    if (flat(ITEMS[o.t]) || k === 'wall') return false;
     if ((k === 'ceil') !== (kind === 'ceil')) return false;
     if (k === 'top' && o.y > 0) return false;
     return hits(r, rectOf(o));
