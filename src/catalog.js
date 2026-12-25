@@ -1,3 +1,6 @@
+import { STYLES, addCollections } from './styles.js';
+import { addExtras } from './extras.js';
+
 // Everything that can be placed in or around the house.
 // Sizes are [width, depth, height] in metres. The front of an item faces +z.
 
@@ -266,6 +269,10 @@ def('stone', 'Stepping stones', 'garden', [1, 0.5, 0.03], ['#d8d2dd'], (k, a) =>
 def('gnome', 'Garden gnome', 'garden', [0.35, 0.35, 0.6], ['#e8577e', '#7fa8de'], (k, a, b) => { k.cyl(0.1, 0.14, 0.2, 0, 0, 0, b); k.sph(0.09, 0, 0.26, 0.01, '#f5cba7'); k.sph(0.085, 0, 0.19, 0.07, WHITE, { sy: 1.3, sz: 0.6 }); k.cyl(0.004, 0.11, 0.26, 0, 0.3, 0, a); k.sph(0.025, 0, 0.26, 0.11, '#eda58a', { seg: 8 }); }, { yard: true });
 def('snowman', 'Snowman', 'festive', [0.8, 0.8, 1.3], ['#e8577e'], (k, a) => { const s = '#fafcff'; k.sph(0.34, 0, 0.3, 0, s); k.sph(0.25, 0, 0.76, 0, s); k.sph(0.18, 0, 1.08, 0, s); k.tor(0.17, 0.045, 0, 0.94, 0, a, { rx: Math.PI / 2 }); k.cyl(0.001, 0.025, 0.16, 0, 1, 0.24, '#ff9038', { rx: Math.PI / 2 }); for (const d of [-1, 1]) { k.sph(0.02, d * 0.06, 1.13, 0.16, DARK, { seg: 8 }); k.cyl(0.012, 0.015, 0.4, d * 0.4, 0.65, 0, '#7a5236', { rz: -d * 1.1 }); } k.cyl(0.13, 0.13, 0.16, 0, 1.22, 0, DARK); k.cyl(0.2, 0.2, 0.025, 0, 1.21, 0, DARK); for (const y of [0.68, 0.8]) k.sph(0.018, 0, y, 0.25, DARK, { seg: 8 }); }, { yard: true });
 
+addExtras(def);
+addCollections(def);
+export const STYLE_NAMES = Object.fromEntries(Object.entries(STYLES).map(([k, s]) => [k, s.n]));
+
 // Colours offered for paint, fabric and clothes.
 export const SWATCHES = [
   '#fdf8f1', '#f4e3cf', '#d9b48f', '#b98457', '#7a5236', '#4d4256', '#2f2b3a', '#a9a4b5',
@@ -274,4 +281,4 @@ export const SWATCHES = [
   '#4f6fb5', '#d9c2ee', '#b18fd8', '#8a5fb8',
 ];
 
-export const itemList = (cat) => Object.values(ITEMS).filter((i) => i.cat === cat);
+export const itemList = (cat, style) => Object.values(ITEMS).filter((i) => i.cat === cat && (!style || i.style === style));

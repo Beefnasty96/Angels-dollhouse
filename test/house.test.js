@@ -2,8 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { S, starterHouse, emptyHouse, fits, findSpot, addRoom, canAddRoom, canRemoveRoom, removeRoom, rectOf, checkpoint, undo, redo, stairsBlocked, cellAt } from '../src/state.js';
 import { ITEMS, ACTS } from '../src/catalog.js';
+import { SLOTS, wearDefault, fixLook } from '../src/clothes.js';
+import { WALL_DESIGNS, FLOOR_DESIGNS } from '../src/textures.js';
+import { Kit } from '../src/kit.js';
 import { rebuildNav, findPath } from '../src/nav.js';
 
+const OLD_OUTFITS = ['dress', 'gown', 'tee', 'sweater', 'overalls', 'skirt', 'shorts', 'suit', 'pyjamas'], OLD_EXTRAS = ['none', 'halo', 'wings', 'bow', 'crown', 'flower', 'glasses', 'beanie', 'catears', 'santa'];
 const item = (t, l, x, z, o = {}) => ({ id: S.house.nextId++, t, l, x, z, y: ITEMS[t].y || 0, r: 0, c: [...ITEMS[t].colors], ...(ITEMS[t].kind === 'wall' ? { wall: 'b' } : {}), ...o });
 
 test('the starter house keeps nearly all of its furniture', () => {
@@ -77,4 +81,32 @@ test('undo and redo restore the house', () => {
 
 test('every action an item offers exists', () => {
   for (const it of Object.values(ITEMS)) for (const u of it.use || []) assert.ok(ACTS[u], `${it.id}: ${u}`);
+});
+
+test('there are hundreds of designs to pick from, each with its own id', () => {
+  const pieces = Object.values(SLOTS).reduce((n, s) => n + Object.keys(s).length, 0);
+  assert.ok(WALL_DESIGNS.length > 500 && FLOOR_DESIGNS.length > 100 && pieces > 250 && Object.keys(ITEMS).length > 550);
+  assert.ok(Object.entries(ITEMS).every(([id, i]) => i.id === id && i.name && i.colors.length));
+});
+
+test('every garment and every item builds sound geometry', () => {
+  const sound = (k) => Object.values(k.parts).flat().every((g) => !g.attributes.position.array.some(Number.isNaN));
+  for (const slot in SLOTS) for (const s in SLOTS[slot]) {
+    const g = { t: new Kit(), s: new Kit(), h: new Kit(), A: [new Kit(), new Kit()], L: [new Kit(), new Kit()] };
+    SLOTS[slot][s].build(g, wearDefault(slot, s));
+    assert.ok([g.t, g.s, g.h, ...g.A, ...g.L].every(sound), `${slot} ${s}`);
+  }
+  for (const i of Object.values(ITEMS)) { const k = new Kit(); i.build(k, ...i.colors); assert.ok(sound(k), i.id); }
+});
+
+test('dolls saved by the first version keep their clothes', () => {
+  const old = (o) => ({ size: 'adult', skin: '#f4cfb0', hair: 'long', hairColor: '#6b4a32', eyes: '#5a3d2b', lashes: true, outfit: 'dress', top: '#111111', bottom: '#222222', shoes: '#333333', extra: 'none', extraColor: '#444444', ...o });
+  const dress = fixLook(old({ extra: 'wings' })).wear;
+  assert.equal(dress.dress.a, '#111111'); assert.equal(dress.shoes.a, '#333333'); assert.ok(dress.back && dress.hat);
+  for (const outfit of OLD_OUTFITS) for (const extra of OLD_EXTRAS) {
+    const l = fixLook(old({ outfit, extra })), once = structuredClone(l);
+    assert.ok(l.wear.dress || (l.wear.top && l.wear.bottom), outfit);
+    assert.deepEqual(fixLook(l), once);
+    if (extra !== 'none') assert.ok(l.wear.hat || l.wear.face || l.wear.neck || l.wear.back, extra);
+  }
 });

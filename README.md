@@ -18,7 +18,10 @@ Every push to `main` builds the app and publishes it as a release.
 | File | What it holds |
 | --- | --- |
 | `src/catalog.js` | Furniture, what dolls can do with it, and colours |
-| `src/textures.js` | Wallpapers, floors and faces |
+| `src/styles.js`, `src/extras.js` | Matching furniture collections (10 styles) and one-off pieces |
+| `src/patterns.js` | The wallpaper, floor and fabric designs |
+| `src/clothes.js` | Everything dolls can wear, and upgrading dolls saved by the first version |
+| `src/textures.js` | Drawing patterns and faces |
 | `src/state.js` | The house, the rules for what fits, and saving |
 | `src/house.js` | Building the 3D house |
 | `src/doll.js`, `src/sim.js`, `src/nav.js` | Dolls and pets: looks, behaviour, walking |

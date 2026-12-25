@@ -1,6 +1,7 @@
 // The house model: plain data, plus the rules for what fits where.
 // No three.js in here, so it can be tested in Node.
 import { ITEMS } from './catalog.js';
+import { fixLook, randomOutfit, wearDefault } from './clothes.js';
 
 export const W = 5, H = 3, D = 5; // one room, in metres
 export const CEIL = 2.85;
@@ -203,24 +204,20 @@ export function newDoll(name, look, at = {}) {
 }
 export const DEFAULT_LOOK = {
   size: 'adult', skin: '#f2c6a5', eyes: '#6b4a2f', lashes: true, hair: 'long', hairColor: '#6b4632',
-  outfit: 'dress', top: '#f29bb0', bottom: '#fdf8f1', shoes: '#e8577e', extra: 'none', extraColor: '#ffd166',
+  wear: { dress: { ...wearDefault('dress', 'aline') }, shoes: { ...wearDefault('shoes', 'maryjanes') } },
 };
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export const LOOKS = {
   size: ['adult', 'child'],
   hair: ['long', 'bob', 'wavy', 'ponytail', 'pigtails', 'bun', 'spacebuns', 'braids', 'afro', 'pixie', 'short', 'spiky', 'none'],
-  outfit: ['dress', 'gown', 'tee', 'sweater', 'overalls', 'skirt', 'shorts', 'suit', 'pyjamas'],
-  extra: ['none', 'halo', 'wings', 'bow', 'crown', 'flower', 'glasses', 'beanie', 'catears', 'santa'],
   skin: ['#fbe0cf', '#f2c6a5', '#e0a985', '#c68863', '#9c6644', '#6f4630', '#4a2f22'],
   hairColor: ['#2b2024', '#4d3226', '#6b4632', '#a4703f', '#e2b563', '#f3dfae', '#b5472f', '#c9c5cf', '#f29bb0', '#b18fd8', '#7fa8de', '#7cc6a4'],
   eyes: ['#6b4a2f', '#3f2b20', '#4f86b5', '#5a9c6e', '#8a8f5a', '#8a5fb8', '#7d8794'],
 };
-const CLOTHES = ['#f29bb0', '#e8577e', '#ffd166', '#7cc6a4', '#8fc7df', '#7fa8de', '#b18fd8', '#fdf8f1', '#4d4256', '#ef8f7a'];
 export function randomLook() {
   return {
     size: Math.random() < 0.8 ? 'adult' : 'child', skin: pick(LOOKS.skin), eyes: pick(LOOKS.eyes), lashes: Math.random() < 0.6,
-    hair: pick(LOOKS.hair.slice(0, -1)), hairColor: pick(LOOKS.hairColor), outfit: pick(LOOKS.outfit), top: pick(CLOTHES), bottom: pick(CLOTHES),
-    shoes: pick(CLOTHES), extra: pick(LOOKS.extra), extraColor: pick(CLOTHES),
+    hair: pick(LOOKS.hair.slice(0, -1)), hairColor: pick(LOOKS.hairColor), wear: randomOutfit(),
   };
 }
 export const PETS = ['cat', 'dog', 'bunny'];
@@ -285,8 +282,8 @@ export function starterHouse(name = "Angel's Dollhouse") {
   put('lamppost', 0, 2, 3.8, 6.2);
   for (const x of [0, 1, 3, 4]) for (let i = 0; i < 5; i++) put('fence', 0, x, i + 0.5, 10.6);
   h.items = h.items.filter((it) => fits(it)); // starter layouts must obey the rules too
-  h.dolls.push(newDoll('Angel', { ...DEFAULT_LOOK, extra: 'halo' }, { x: 13.6, z: 4.3 }));
-  h.dolls.push(newDoll('Sunny', { ...DEFAULT_LOOK, skin: '#c68863', hair: 'afro', hairColor: '#4d3226', outfit: 'overalls', top: '#ffd166', bottom: '#7fa8de', shoes: '#fdf8f1', extra: 'flower', extraColor: '#e8577e' }, { x: 8.5, z: 4.4 }));
+  h.dolls.push(newDoll('Angel', { ...structuredClone(DEFAULT_LOOK), wear: { dress: wearDefault('dress', 'aline'), shoes: wearDefault('shoes', 'maryjanes'), hat: wearDefault('hat', 'halo'), back: wearDefault('back', 'angel') } }, { x: 13.6, z: 4.3 }));
+  h.dolls.push(newDoll('Sunny', { ...DEFAULT_LOOK, skin: '#c68863', hair: 'afro', hairColor: '#4d3226', wear: { dress: { ...wearDefault('dress', 'dungT'), a: '#7fa8de', b: '#ffd166' }, shoes: wearDefault('shoes', 'trainers'), hat: { ...wearDefault('hat', 'flower'), a: '#e8577e' } } }, { x: 8.5, z: 4.4 }));
   h.pets.push({ id: uid(), name: 'Mochi', kind: 'cat', color: '#f0b27a', l: 0, x: 11.5, z: 4.2 });
   return h;
 }
@@ -308,6 +305,8 @@ export function loadSlot(i) {
     const h = JSON.parse(read(`${KEY}.house${i}`));
     if (!h || !h.cells || !Object.keys(h.cells).length) return null;
     h.items = h.items.filter((it) => ITEMS[it.t]);
+    // A look that can't be read must never cost her the house.
+    for (const d of h.dolls) try { fixLook(d.look); } catch { d.look = structuredClone(DEFAULT_LOOK); }
     return h;
   } catch { return null; }
 }

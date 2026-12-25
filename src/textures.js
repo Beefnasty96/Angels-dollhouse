@@ -1,5 +1,6 @@
 // Wallpapers, floors, siding and roof tiles, all drawn on small canvases.
 import * as THREE from 'three';
+import { MORE_WALLS, MORE_FLOORS, wallDesigns, floorDesigns } from './patterns.js';
 
 const cache = new Map();
 
@@ -137,6 +138,9 @@ export const FLOORS = {
   },
 };
 
+Object.assign(WALLS, MORE_WALLS); Object.assign(FLOORS, MORE_FLOORS);
+export const WALL_DESIGNS = wallDesigns(WALLS), FLOOR_DESIGNS = floorDesigns(FLOORS);
+
 export const SIDINGS = {
   clap: { m: 1, draw(g, a) { for (let i = 0; i < 8; i++) { g.fillStyle = shade(a, -0.14); g.fillRect(0, i * 32, 256, 4); g.fillStyle = shade(a, 0.12); g.fillRect(0, i * 32 + 4, 256, 3); } } },
   roof: {
@@ -151,10 +155,11 @@ export const SIDINGS = {
   },
 };
 
-export function drawTile(set, p, a, b) {
+export function drawTile(set, p, a, b, size = 256) {
   const cv = document.createElement('canvas');
-  cv.width = cv.height = 256;
+  cv.width = cv.height = size;
   const g = cv.getContext('2d');
+  g.scale(size / 256, size / 256);
   g.fillStyle = a; g.fillRect(0, 0, 256, 256);
   set[p].draw(g, a, b);
   return cv;
@@ -172,7 +177,10 @@ export function patternMat(kind, set, p, a, b = '#ffffff') {
     mat.userData.m = set[p].m;
     mat.userData.tall = set[p].tall;
     cache.set(key, mat);
-  }
+    // Trying on hundreds of designs must not fill the tablet's memory. A
+    // material still in use simply uploads its picture again.
+    if (cache.size > 140) { const [old, m] = cache.entries().next().value; cache.delete(old); m.map.dispose(); m.dispose(); }
+  } else { const m = cache.get(key); cache.delete(key); cache.set(key, m); }
   return cache.get(key);
 }
 

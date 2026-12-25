@@ -135,7 +135,7 @@ function loop(now) {
 }
 addEventListener('resize', () => { resize(); render(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveSlot(); }); addEventListener('pagehide', () => saveSlot());
-window.Dollhouse = { back, save: () => saveSlot(), frame, S, sim, dolls, pets, ui, ed, view, regionOf, colOf, inHouse, ITEMS, ACTS, stepSim, ease, cam: camGoal, spawn: addItem, info: () => ({ ...renderer.info.render }) };
+window.Dollhouse = { pumpThumbs, back, save: () => saveSlot(), frame, S, sim, dolls, pets, ui, ed, view, regionOf, colOf, inHouse, ITEMS, ACTS, stepSim, ease, cam: camGoal, spawn: addItem, info: () => ({ ...renderer.info.render }) };
 if (!location.hash.includes('test')) requestAnimationFrame(loop); else frame(0.016);
 document.getElementById('splash').classList.add('gone');
 if (fresh && !location.hash.includes('test')) openHelp();
