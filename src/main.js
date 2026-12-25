@@ -140,3 +140,5 @@ if (!location.hash.includes('test')) requestAnimationFrame(loop); else frame(0.0
 document.getElementById('splash').classList.add('gone');
 if (fresh && !location.hash.includes('test')) openHelp();
 console.log('READY', Math.round(performance.now()), fresh, S.house.day, Math.round(S.house.time)); setInterval(() => console.log('TIME', Math.round(S.house.time * 10) / 10, [...dolls.values()].map((a) => a.doing).join('/')), 5000);
+for (const t of ['pointerdown', 'click', 'pointercancel']) addEventListener(t, (e) => console.log('EV', t, e.target.tagName), true);
+setTimeout(() => { ui.takePhoto(); console.log('PHOTO', document.getElementById('toast').textContent); }, 15000);
