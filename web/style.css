@@ -41,7 +41,7 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .card.on { border-color: var(--rose); background: var(--blush); } .card:active { background: var(--blush); }
 .card svg { width: 38px; height: 38px; margin: auto; color: var(--rose); }
 .head { display: flex; align-items: center; gap: 8px; flex: none; } .grow { flex: 1; min-width: 0; } .ib.soft { background: var(--blush); height: 42px; flex: none; } .filter { height: 42px; padding: 0 10px 0 16px; }
-.card.tile { height: 92px; }
+.card.tile { height: 104px; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; overflow-y: auto; min-height: 0; flex: 1; align-content: start; } .wall .card { width: auto; } .wall .hint { grid-column: 1 / -1; }
 #tray.big { height: auto; min-height: var(--tray); max-height: min(66vh, 720px); }
 .wear { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; } .wear .card { width: auto; height: 118px; } .wear .card img { width: 84px; height: 82px; flex-basis: 82px; }
@@ -102,7 +102,7 @@ input[type=text] { font: inherit; font-size: 19px; color: var(--ink); width: 100
 @media (max-width: 1150px) { .play #dock { left: auto; right: var(--pad); transform: none; } .play #faces { bottom: 88px; } }
 @media (max-height: 520px) {
   :root { --tray: 186px; --pad: 8px; } body { font-size: 14px; } .ib { min-width: 40px; height: 40px; } #dock button { height: 42px; } #tray { padding-top: 6px; padding-bottom: 60px; gap: 4px; }
-  .card { height: 80px; width: 92px; font-size: 12px; } .card img { height: 50px; } .card canvas { height: 44px; } .tab { height: 32px; } .sw { width: 34px; height: 34px; } #sel { padding: 4px 6px; } #pal { bottom: 8px; z-index: 6; grid-template-columns: repeat(14, 34px); }
+  .card { height: 80px; width: 92px; font-size: 12px; } .card.tile { height: 86px; } .card img { height: 50px; } .card canvas { height: 44px; } .tab { height: 32px; } .sw { width: 34px; height: 34px; } #sel { padding: 4px 6px; } #pal { bottom: 8px; z-index: 6; grid-template-columns: repeat(14, 34px); }
   #who { width: 210px; padding: 6px 10px 8px; } #who header { margin-bottom: 2px; } #who header img { width: 40px; height: 40px; } .need { height: 17px; font-size: 13px; } #faces { bottom: 66px; } #faces button { width: 46px; height: 46px; } #menu button { height: 40px; } #maker { padding: 10px 14px; gap: 6px; }
 }
 @media (max-width: 640px) { #tl { max-width: calc(100% - 16px); } #tr { top: 74px; } #dock button span { display: none; } #dock button.on span { display: inline; } #maker { left: 0; width: auto; top: 38%; border-left: 0; border-top: 3px solid var(--plum); } #toast { top: 140px; } #who { width: 210px; bottom: 88px; } #sel { gap: 5px; padding: 6px; } #maker .pill { padding: 0 11px; } }
