@@ -128,7 +128,10 @@ export function frame(dt) {
   whoT += dt; if (whoT > 0.3) { whoT = 0; tick(); if (ui.mode === 'play') paintWho(); }
   saveT += dt; if (saveT > 12 || (ui.dirty && saveT > 1.5)) { saveT = 0; ui.dirty = false; saveSlot(); }
 }
-function loop(now) { const dt = Math.min(0.1, (now - prev) / 1000); if (!document.hidden) pace((now - prev) / 1000); prev = now; frame(dt); requestAnimationFrame(loop); }
+function loop(now) {
+  const gap = Math.max(0, (now - prev) / 1000), dt = Math.min(0.1, gap); // the first frame can be stamped before start-up ended
+  if (!document.hidden) pace(Math.min(0.4, gap)); prev = now; frame(dt); requestAnimationFrame(loop);
+}
 addEventListener('resize', () => { resize(); render(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveSlot(); }); addEventListener('pagehide', () => saveSlot());
 window.Dollhouse = { back, save: () => saveSlot(), frame, S, sim, dolls, pets, ui, ed, view, regionOf, colOf, inHouse, ITEMS, ACTS, stepSim, ease, cam: camGoal, spawn: addItem, info: () => ({ ...renderer.info.render }) };
