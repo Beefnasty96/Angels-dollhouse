@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.beefnasty96.dollhouse'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.beefnasty96.dollhouse'
+        minSdk 29
+        targetSdk 35
+        // Each build needs a higher number so it installs over the last one.
+        versionCode((System.getenv('BUILD_NUMBER') ?: '1').toInteger())
+        versionName "1.0.${System.getenv('BUILD_NUMBER') ?: 'dev'}"
+    }
+
+    // The same key signs every build, so updates keep the saved houses.
+    signingConfigs {
+        home {
+            storeFile file('../dollhouse.keystore')
+            storePassword 'dollhouse'
+            keyAlias 'dollhouse'
+            keyPassword 'dollhouse'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.home }
+        release { signingConfig signingConfigs.home }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

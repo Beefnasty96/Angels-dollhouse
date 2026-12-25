@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Dollhouse" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/plum</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <color name="plum">#5B2A4E</color>
+    <color name="icon_back">#F8C6D2</color>
+</resources>
