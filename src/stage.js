@@ -68,7 +68,7 @@ export function ease(dt) {
   if (view2.inset > 0.01) camera.setViewOffset(window.innerWidth, window.innerHeight, 0, (window.innerHeight * view2.inset) / 2, window.innerWidth, window.innerHeight);
   else camera.clearViewOffset();
   camera.updateMatrixWorld();
-  applyView(cam.yaw);
+  applyView(cam.yaw, cam.dist < 17 && cam.z < 3.2);
 }
 
 /* ---------- Day, night and lamps ---------- */

@@ -86,7 +86,8 @@ export function createItem(t, colors) {
   // Aim for the room in the middle of the view.
   let best = null, bd = 1e9;
   eachCell((_, l, c) => { if (l > view.floor) return; const d = Math.hypot(c * W + W / 2 - camGoal.x, (l * H + 1.4 - camGoal.y) * 1.3); if (d < bd) { bd = d; best = { l, c }; } });
-  const out = def.yard, it = { id: uid(), t, l: out ? 0 : best.l, x: out ? clamp(camGoal.x, 0, 30) : best.c * W + W / 2, z: out ? 7.5 : 2.8, y: def.y || 0, r: 0, c: colors || [...def.colors] };
+  const out = def.yard; if (out) camGoal.z = Math.max(camGoal.z, 6); // step out into the garden to see it
+  const it = { id: uid(), t, l: out ? 0 : best.l, x: out ? clamp(camGoal.x, 0, 30) : best.c * W + W / 2, z: out ? 7.5 : 2.8, y: def.y || 0, r: 0, c: colors || [...def.colors] };
   if (def.kind === 'wall') it.wall = 'b';
   checkpoint(); h.items.push(it);
   return it;

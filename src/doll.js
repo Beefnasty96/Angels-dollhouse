@@ -10,7 +10,7 @@ function hair(k, style, c) {
   const cap = (s = 1.07, tilt = -0.42, len = 0.56) => k.add(new THREE.SphereGeometry(R * s, 24, 14, 0, Math.PI * 2, 0, Math.PI * len), 0, 0.02, -0.012, c, { rx: tilt });
   const fringe = (n = 5, y = 0.12) => { for (let i = 0; i < n; i++) { const t = ((i / (n - 1)) - 0.5) * 1.7; k.sph(0.07, Math.sin(t) * 0.225, y - Math.abs(t) * 0.02, Math.cos(t) * 0.225, c, { sy: 0.9, sz: 0.5, ry: t, seg: 12 }); } };
   if (style === 'none') return;
-  if (style === 'afro') { k.sph(0.36, 0, 0.12, -0.1, c); for (let i = 0; i < 22; i++) { const t = i * 2.4, y = -0.1 + i * 0.022; const q = Math.sqrt(Math.max(0.02, 0.125 - (y - 0.12) ** 2)); k.sph(0.11, Math.cos(t) * q, y, Math.sin(t) * q * 0.8 - 0.1, c, { seg: 10 }); } return; }
+  if (style === 'afro') { k.sph(0.36, 0, 0.12, -0.1, c); for (let i = 0; i < 22; i++) { const t = i * 2.4, y = -0.1 + i * 0.022; const q = Math.sqrt(Math.max(0.02, 0.125 - (y - 0.12) ** 2)); if (Math.sin(t) > 0.15 && y < 0.17) continue; k.sph(0.11, Math.cos(t) * q, y, Math.sin(t) * q * 0.8 - 0.1, c, { seg: 10 }); } return; }
   cap();
   if (style === 'spiky') { for (let i = 0; i < 14; i++) { const t = i * 2.4, q = 0.06 + (i / 14) * 0.17; k.cyl(0.002, 0.07, 0.2, Math.cos(t) * q, 0.2 - i * 0.006, Math.sin(t) * q - 0.05, c, { seg: 6, rz: -Math.cos(t) * q * 3.4, rx: Math.sin(t) * q * 3.4 }); } return; }
   fringe(style === 'short' ? 4 : 6, style === 'pixie' ? 0.1 : 0.12);
