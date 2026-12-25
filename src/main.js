@@ -135,3 +135,4 @@ window.Dollhouse = { back, save: () => saveSlot(), frame, S, sim, dolls, pets, u
 if (!location.hash.includes('test')) requestAnimationFrame(loop); else frame(0.016);
 document.getElementById('splash').classList.add('gone');
 if (fresh && !location.hash.includes('test')) openHelp();
+console.log('READY', Math.round(performance.now()), fresh, S.house.day, Math.round(S.house.time)); setInterval(() => console.log('TIME', Math.round(S.house.time * 10) / 10, [...dolls.values()].map((a) => a.doing).join('/')), 5000);
